@@ -340,3 +340,28 @@ footer.site-footer{padding-top:40px}
 .faq-group p{margin:0;padding:0 24px 16px 0;color:#505863;line-height:1.65}
 .faq-group a{text-decoration:underline;text-underline-offset:2px}
 .faq-prices{display:flex;width:fit-content;margin:28px auto 0}
+
+/* Audit additions use the existing typography, colors and section gutters. */
+.opening-note{position:fixed;z-index:5;left:var(--page-gutter,6%);bottom:clamp(72px,12vh,140px);max-width:min(38rem,88vw);color:#fff;text-shadow:0 2px 14px #000;background:linear-gradient(90deg,#08090b9e,#08090b12);padding:16px;border-radius:16px;transition:opacity .2s}
+.opening-note p{font-size:clamp(25px,4vw,47px);line-height:1.04;font-weight:700;letter-spacing:-.05em;margin:0 0 10px}
+.opening-note span{display:block;margin-bottom:12px}
+.opening-note a{display:inline-flex;align-items:center;min-height:44px;margin-left:12px}
+.opening-note.has-scrolled:not(:focus-within),.opening-stage:not(.is-transitioning) .opening-note{visibility:hidden;opacity:0}
+.opening-stage .image-credit,.lifestyle-photo .image-credit{background:#08090bc7;color:white;padding:6px 10px;border-radius:99px}
+.past-opening .header{background:rgb(241 240 248 / 90%);backdrop-filter:blur(12px)}
+.hero-color-picker .color-name{display:block}
+.concept-note{margin:0;text-align:center;font-size:12px}
+.step-dots button{width:44px;height:44px;display:grid;place-items:center;border:0;background:none}
+.step-dots button.active{background:none}
+.step-dots button::after{content:"";width:11px;height:11px;border:1px solid var(--blue);border-radius:50%}
+.step-dots button.active::after{background:var(--blue)}
+.audit-content h2:not(:first-child){margin-top:42px}
+.audit-content p{line-height:1.6;text-align:left}
+.audit-grid,.audit-content .compare,.audit-sos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:left}
+.audit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.audit-grid article,.audit-content .compare>div,.audit-phone{padding:18px;border:1px solid #08090b20;border-radius:18px;background:#ffffff65}
+.audit-grid h3,.audit-content .compare h3{margin-top:0}
+.audit-sos button{margin-top:10px}
+.audit-map{min-height:120px;border-radius:14px;display:grid;place-items:center;color:#15151b;font-weight:650;background:linear-gradient(110deg,transparent 35%,#9ccaDB 35% 45%,transparent 45%),repeating-linear-gradient(32deg,#dce9db 0 22px,#fbf9ed 23px 27px,#dce9db 28px 49px)}
+.price-dialog::backdrop,#preise::backdrop{backdrop-filter:blur(6px)}
+@media(max-width:760px){.header .nav.open a{color:white;text-shadow:none}.audit-grid,.audit-content .compare,.audit-sos{grid-template-columns:1fr}}

@@ -196,13 +196,14 @@ function paint(state){
  if(heroModel.loaded){const time=photoReady&&state>=6?3:Math.max(0,Math.min(4,state-3));if(Math.abs(heroModel.currentTime-time)>.00001)heroModel.currentTime=time;}
  // Neutral-model fit in meters preserves the previous size without auto-framing each pose.
  const radius=.179346594*interpolate(.75,1.05,t)*cameraClearance;heroModel.cameraOrbit=`${angle+75*pendantPose+mouseX*3*pointerGain}deg ${interpolate(tilt,90,pendantPose)}deg ${radius}m`;heroModel.style.transform=`translate(${mouseX*6*pointerGain}px,${mouseY*4*pointerGain}px) rotate(0deg)`;
+ document.documentElement.classList.toggle('past-opening',state>=0);
  const titleRect=title.getBoundingClientRect(),target=brand.getBoundingClientRect();const size=parseFloat(getComputedStyle(title).fontSize),brandSize=parseFloat(getComputedStyle(brand).fontSize);
  morph.style.left=`${interpolate(titleRect.left,target.left,t)}px`;morph.style.top=`${interpolate(titleRect.top+scrollY-openingHeight(),target.top,t)}px`;morph.style.fontSize=`${interpolate(size,brandSize,t)}px`;morph.style.letterSpacing=`${interpolate(-.065*size,-1.2,t)}px`;
  morph.hidden=state<=0;title.style.opacity=state<=0?'1':'0';heading.querySelector('.eyebrow').style.opacity=String(1-t);
  heroCopy.style.opacity=String(1-smooth(.02,.85,t));
  // Entry masks never animate during exit: fade the complete paragraph block.
  heroCopy.querySelectorAll('.line-text').forEach(line=>{if(t>.001)line.getAnimations().forEach(animation=>animation.cancel());line.style.opacity='1';line.style.transform='none'});
- heroPicker.style.opacity=String(smooth(-.25,0,state)*(1-smooth(.01,.4,state)));heroPicker.inert=state<0||state>.15;
+ heroPicker.style.opacity=String(smooth(-.25,0,state)*(1-smooth(.01,.4,state)));heroPicker.inert=Number(heroPicker.style.opacity)<.25;
  if(photoReady){const zoom=smooth(7,8,state),initialWidth=vw*(mobile?.88:.5);lifestylePhoto.style.width=`${interpolate(initialWidth,vw,zoom)}px`;lifestylePhoto.style.height=`${interpolate(initialWidth*941/1670,vh,zoom)}px`;lifestylePhoto.style.borderRadius=`${interpolate(24,0,zoom)}px`;const shade=smooth(8,9,state),text=smooth(7.75,8,state);lifestylePhoto.style.setProperty('--photo-dim',String(shade*.18));lifestylePin.style.setProperty('--slide-width',lifestylePhoto.style.width);
  lifestylePin.style.setProperty('--slide-height',lifestylePhoto.style.height);
  const activeCopy=lifestyleCopies[activeSlide];
@@ -363,6 +364,7 @@ window.addEventListener('resize',()=>{
 window.addEventListener('scroll',syncNativeScroll,{passive:true});
 brand.addEventListener('click',e=>{e.preventDefault();navigateTo(firstScene)});
 document.querySelectorAll('[data-scene-target]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();navigateTo(Number(link.dataset.sceneTarget))}));
+document.querySelector('[data-showcase-link]').addEventListener('click',event=>{event.preventDefault();history.replaceState(null,'','#produkt');navigateToShowcase()});
 heroModel.addEventListener('error',()=>{document.querySelector('.story-error').hidden=false});
 
 // A small, damped response to pointer motion; disabled for touch and reduced motion.
