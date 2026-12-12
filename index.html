@@ -2,126 +2,472 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; form-action 'none'">
-<title>SafeClick | Tragbarer SOS-Button mit eigener SIM</title>
-<meta name="description" content="SafeClick ist ein tragbares SOS-Konzept mit eigener SIM, Standortfreigabe bei Bedarf und mechanischem OFF. Entdecke die Bedienung und geplanten Preise.">
-<link rel="canonical" href="https://katismie.github.io/SafeClick-Preview/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="de_DE">
-<meta property="og:title" content="SafeClick | Tragbarer SOS-Button">
-<meta property="og:description" content="Blind bedienbar, ohne Ladekabel: Entdecke das SafeClick-Konzept und die geplanten Preise.">
-<meta property="og:image" content="https://katismie.github.io/SafeClick-Preview/safeclick-opening-high-quality-1672.webp">
-<meta property="og:image:alt" content="SafeClick an einer Halskette, KI-generiertes Symbolbild">
-<meta property="og:url" content="https://katismie.github.io/SafeClick-Preview/">
-<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="./favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f0f8">
+<meta name="description" content="SafeClick – dein Weg, dein Gefühl von Sicherheit. Ein kleines, tragbares Gerät mit SOS-Funktion.">
+<title>SafeClick — Dein Gefühl von Sicherheit</title>
 <link rel="preload" href="./InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./experience.css">
 <script type="module" src="./model-viewer.min.js"></script>
-<script defer src="./experience.js"></script>
+<style>
+@font-face{font-family:Inter;src:url("./InterVariable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+:root{--paper:#f1f0f8;--ink:#08090b;--blue:#237e98}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;color:var(--ink);background:var(--paper);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:5px}.screen{height:100svh;min-height:700px;display:flex;flex-direction:column}.header{padding:20px 4.8%;display:flex;align-items:center;justify-content:flex-end;gap:28px;background:transparent;flex:none}.nav{display:flex;align-items:center;gap:16px;font-size:14px}.nav>.cta{margin-left:16px}.nav>a:not(.cta):hover{text-decoration:underline;text-underline-offset:5px}.cta{display:inline-flex;justify-content:center;align-items:center;padding:13px 25px;border:0;border-radius:999px;background:var(--blue);color:var(--paper);font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s,transform .2s}.cta:hover{background:#19667e;transform:translateY(-1px)}.hero{flex:1;min-height:0;padding:clamp(22px,5vh,64px) 4.8% clamp(28px,6vh,76px);display:grid;grid-template-rows:auto minmax(160px,1fr) auto}.heading{width:max-content;max-width:100%}.eyebrow{font-size:clamp(16px,1.65vw,23px);color:var(--blue);margin:0 0 12px;text-align:right;letter-spacing:-.4px}h1{font-size:clamp(68px,9.5vw,144px);line-height:.98;letter-spacing:-.065em;margin:0;font-weight:700}.type{position:relative}.typed{position:absolute;inset:0;white-space:pre-wrap}.reserve{visibility:hidden}.typing .typed::after{content:'';display:inline-block;height:.8em;border-right:2px solid var(--blue);margin-left:3px;animation:blink .5s steps(1) infinite}@keyframes blink{50%{opacity:0}}.product{position:relative;min-height:0;display:flex;align-items:center;justify-content:center}model-viewer{width:100%;height:100%;min-height:160px;--poster-color:transparent;--progress-bar-color:var(--blue);background:transparent}model-viewer::part(default-progress-bar){height:2px}.status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--blue);font-size:13px;pointer-events:none}.copy{width:min(790px,72%);margin-left:auto;text-align:right;padding-top:24px}h2{font-size:clamp(21px,2.2vw,31px);line-height:1.22;letter-spacing:-1.1px;margin:0 0 20px}.copy p{font-size:clamp(15px,1.45vw,20px);line-height:1.4;margin:0}.details{padding:90px 7%;border-top:1px solid #08090b15;max-width:1500px;margin:auto}.details h2{max-width:650px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:42px}.step span{color:var(--blue);font-size:13px}.step h3{font-size:22px;letter-spacing:-.6px}.step p,.legal p{line-height:1.65;color:#505863;font-size:15px}.legal{padding:0 7% 60px;max-width:1500px;margin:auto}.legal details{border-top:1px solid #08090b20;padding:22px 0}.legal summary{cursor:pointer;font-weight:600}.legal p{max-width:800px}footer{padding:24px 4.8%;border-top:1px solid #08090b15;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:#64707b}.menu-toggle{display:none}@media(min-width:1800px){.hero{padding-left:8%;padding-right:8%}}@media(max-width:760px){.screen{min-height:780px}.header{padding:20px 6%;position:relative}.menu-toggle{display:block;background:none;border:1px solid #08090b25;border-radius:30px;padding:9px 15px;font-size:12px}.nav{display:none;position:absolute;top:70px;left:6%;right:6%;background:var(--paper);padding:20px;border:1px solid #08090b15;border-radius:18px;z-index:5;box-shadow:0 12px 24px #00000008;align-items:stretch}.nav>.cta{margin-left:0;margin-top:16px}.nav.open{display:flex;flex-direction:column;gap:16px}.hero{padding:30px 6% 36px;grid-template-rows:auto minmax(200px,1fr) auto}.eyebrow{font-size:14px;text-align:left;margin-bottom:18px}h1{font-size:clamp(65px,15.5vw,112px)}.copy{width:100%;text-align:left;padding-top:24px}.copy h2{font-size:25px;letter-spacing:-.8px;margin-bottom:16px}.copy p{font-size:15px;line-height:1.5}.steps{grid-template-columns:1fr;gap:20px}.details{padding:64px 6%}.legal{padding:0 6% 32px}footer{padding:22px 6%;font-size:10px}}@media(max-height:760px) and (min-width:761px){.screen{min-height:620px}.hero{padding-top:20px;padding-bottom:28px}h1{font-size:100px}.eyebrow{font-size:18px}.copy h2{font-size:25px;margin-bottom:12px}.copy p{font-size:16px}.copy{padding-top:15px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{display:flex;align-items:center;justify-content:center;padding-top:24px;padding-bottom:24px}
+.hero-content{width:100%;height:min(740px,100%);display:grid;grid-template-rows:auto minmax(160px,1fr) auto;min-height:0}
+@media(max-width:760px){.hero{padding-top:24px;padding-bottom:24px}.hero-content{height:min(700px,100%);grid-template-rows:auto minmax(200px,1fr) auto}}
+.line-reveal{position:relative}.line-reserve{visibility:hidden}.line-mask{position:absolute;left:-.15em;right:-.15em;padding:0 .15em;overflow:hidden;line-height:1.3;pointer-events:none}.line-text{display:block;white-space:pre}
+
+.screen{height:100svh;min-height:0}
+.hero{padding-top:var(--edge,160px);padding-bottom:var(--edge,160px)}
+.hero-content{height:100%;grid-template-rows:auto minmax(0,1fr) auto;row-gap:var(--model-gap,80px)}
+.copy{padding-top:0}
+.product,model-viewer{min-height:0}
+@media(max-width:760px){.screen{min-height:0}.hero{padding-top:var(--edge,32px);padding-bottom:var(--edge,32px)}.hero-content{height:100%;grid-template-rows:auto minmax(0,1fr) auto}}
+
+model-viewer::part(default-progress-bar){display:none}
+.cta{min-height:44px;min-width:140px;font-size:14px}
+.menu-toggle{min-height:44px;min-width:64px}
+@media(max-width:760px) and (max-height:740px){
+ .header{padding-top:12px;padding-bottom:12px}
+ h1{font-size:58px}
+ .heading .eyebrow{font-size:13px;margin-bottom:10px}
+ .copy h2{font-size:21px;margin-bottom:10px}
+ .copy p{font-size:14px;line-height:1.35}
+}
+</style>
+<link rel="stylesheet" href="./experience.css?v=faq-motion-1">
+<noscript><style>.page-loader{display:none}</style></noscript>
+<style>
+.opening-stage{position:relative;height:100svh}
+.opening-stage.is-transitioning + .screen .header :is(.header-brand,.nav>a,.menu-toggle){color:var(--opening-header-color,#fff);text-shadow:0 1px 8px var(--opening-header-shadow,#0008)}
+.opening-stage.is-transitioning + .screen .header-brand{opacity:1;transform:translateY(var(--opening-brand-y,0px))}
+@media(max-width:760px){.opening-stage.is-transitioning + .screen .nav.open{background:#15151bef}}
+.opening-stage > picture{display:contents}
+.opening-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:54% center}
+.opening-stage.is-transitioning .opening-photo{position:fixed;inset:0;z-index:1;height:100svh;pointer-events:none}
+.image-credit{position:absolute;z-index:3;inset-inline-end:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100% - 24px);color:rgb(255 255 255 / 70%);text-shadow:0 1px 3px rgb(0 0 0 / 85%);font-size:clamp(11px,1vw,13px);line-height:1.35;pointer-events:none}
+.opening-stage > .image-credit{visibility:hidden}
+.opening-stage.is-transitioning > .image-credit{position:fixed;visibility:visible;opacity:var(--opening-photo-opacity,1)}
+</style>
+<style>
+@media(max-width:760px){.lifestyle-photo img.lifestyle-final-photo{object-position:40% center}}
+</style>
+<style>
+@media(max-width:760px){
+ .technical-specs .specs-list summary{padding-inline:18px 30px;overflow-wrap:anywhere}
+ .technical-specs .specs-list summary::after{right:7px;width:7px;height:7px}
+}
+</style>
+<style>
+@media(width > 760px){
+ .lifestyle-frames > picture:first-child img{object-position:52% 78%}
+ .lifestyle-frames img[src*="67BA35A1"]{object-position:50% 85%}
+}
+</style>
+<style>
+.price-package .plan-monthly{display:grid;gap:4px;margin:6px 0 0}
+.plan-monthly strong{color:var(--ink);font-size:clamp(28px,5vw,42px);line-height:1.15}
+.price-package .plan-features{margin:16px 0 0;padding:16px 0;border-top:1px solid #e4e4e8}
+.price-package .plan-annual{margin:auto 0 16px;padding-top:16px;border-top:1px solid #e4e4e8}
+.reserve-option{display:flex;align-items:center;gap:8px;padding:12px 8px;border:1px solid #e4e4e8;border-radius:12px;cursor:pointer;font-size:14px;min-width:0}
+.reserve-option span{width:24px;height:24px;flex:none;border-radius:50%;border:1px solid #0002}
+.reserve-option:has(input:checked){border-color:var(--blue);background:#237e980a}
+.reserve-option input{accent-color:var(--blue);margin:0;flex:none}
+@media(max-width:360px){.reserve-option{gap:4px;padding:8px 4px;font-size:12px}.reserve-option span{width:18px;height:18px}}
+</style>
 </head>
-<body id="start">
-<a class="skip" href="#inhalt">Zum Inhalt</a>
-<header class="header">
-<a class="brand" href="#start">SafeClick</a>
-<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menü</button>
-<nav id="navigation" aria-label="Hauptnavigation">
-<a href="#produkt">Produkt</a><a href="#funktion">Funktionsweise</a><a href="#faq">FAQ</a>
-<a class="cta" href="#tarife" data-open-prices>Geplante Preise</a>
+<body>
+<div class="page-loader" role="progressbar" aria-label="Website wird geladen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="loader-track"><span></span></div></div>
+<div class="opening-stage is-transitioning"><picture><source type="image/avif" srcset="./safeclick-opening-high-quality-1672.avif"><source type="image/webp" srcset="./safeclick-opening-high-quality-1672.webp"><img class="opening-photo" src="./59A8CC23-4288-49FD-8FAB-F4B40519625C.png" width="1672" height="941" fetchpriority="high" alt="Frau mit SafeClick an einer Halskette am Flussufer"></picture><span class="image-credit">KI-generierte Darstellung (Symbolbild)</span></div>
+<div class="screen" id="intro">
+<header class="header"><a class="header-brand" href="#" aria-label="SafeClick Startseite">SafeClick</a>
+<button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navigation"><span class="menu-line" aria-hidden="true"></span><span class="menu-line" aria-hidden="true"></span></button>
+<nav class="nav" id="navigation" aria-label="Hauptnavigation">
+<a href="#intro" data-scene-target="0">Intro</a><a href="#bedienung" data-scene-target="4">Funktionsweise</a><a href="#produkt" data-scene-target="8">Produkt</a><a href="#faq">FAQ</a><button class="cta price-cta" type="button" aria-haspopup="dialog" data-open-prices>Preise &amp; Reservierung</button>
 </nav>
 </header>
-<main id="inhalt">
-<section class="hero" aria-labelledby="headline">
-<picture><source media="(max-width: 700px)" srcset="./safeclick-mobile-opening-800.avif" type="image/avif"><source srcset="./safeclick-opening-high-quality-1672.avif" type="image/avif"><img class="hero-image" src="./safeclick-opening-high-quality-1672.webp" alt="Frau am Flussufer mit SafeClick an einer Halskette (KI-generiertes Symbolbild)" fetchpriority="high"></picture>
-<div class="hero-inner wrap">
-<p class="eyebrow">Produktkonzept · in Entwicklung</p>
-<h1 id="headline">Dein SOS-Knopf<br>zum Tragen.</h1>
-<p>Blind bedienbar. Ohne Ladekabel. Mit eigener SIM für SOS und Standortfreigabe, auch wenn dein Handy gerade fehlt.</p>
-<div class="actions"><a class="cta" href="#tarife" data-open-prices>Geplante Preise ansehen</a><a class="secondary" href="#warteliste">Wartelisten-Demo</a></div>
-<a class="scroll-cue" href="#produkt">↓ &nbsp; Entdecken</a>
-</div>
-<span class="credit">KI-generierte Darstellung (Symbolbild)</span>
-</section>
-<section class="wrap block product" id="produkt" aria-labelledby="product-title">
-<div class="product-intro"><p class="eyebrow">SafeClick Button</p><h2 id="product-title">Klein am Körper.<br>Schnell zur Hand.</h2><p>Die Kapsel lässt sich ertasten und durch Drehen und Drücken bedienen. Geplant zum Tragen an Kette, Gürtel, Rucksack oder Schlüsselbund.</p>
-<div class="finish-picker"><div class="color-options" role="group" aria-label="Produktfarbe auswählen">
+
+<main class="hero"><div class="hero-content">
+<div class="heading"><p class="eyebrow" data-type>Dein Weg. Dein Gefühl von Sicherheit.</p><h1 data-type>SafeClick</h1></div>
+<div class="product">
+<model-viewer id="model" src="./metal-capsule-workflow.glb?v=fixed-webgl-viewport-26" alt="SafeClick 3D-Produkt. Die Ansicht folgt dem Seitenverlauf." disable-zoom disable-pan camera-orbit="0deg 85deg 90%" field-of-view="30deg" shadow-intensity="0" exposure="1.1" interaction-prompt="none" touch-action="pan-y"></model-viewer>
+<div class="hero-color-picker"><div class="color-options" role="group" aria-label="Produktfarbe auf der Startseite auswählen">
   <button class="color-swatch" type="button" data-color="silver" aria-label="Silber" aria-pressed="true" style="--swatch:#c3c6c7"></button>
   <button class="color-swatch" type="button" data-color="black" aria-label="Schwarz" aria-pressed="false" style="--swatch:#3c3e40"></button>
   <button class="color-swatch" type="button" data-color="rose" aria-label="Rosé" aria-pressed="false" style="--swatch:#d3a198"></button>
   <button class="color-swatch" type="button" data-color="blue" aria-label="Stahlblau" aria-pressed="false" style="--swatch:#8fb8ce"></button>
- </div><p class="color-name" role="status">Silber</p></div>
-<a href="#funktion" class="text-link">Bedienung ansehen ↓</a></div>
-<figure class="model-card" id="modell-ausprobieren">
-<model-viewer id="showcase-model" src="./metal-capsule-workflow.glb?v=fixed-webgl-viewport-26" alt="SafeClick, interaktives 3D-Konzept. Zum Drehen ziehen." loading="lazy" camera-controls disable-zoom disable-pan touch-action="pan-y" poster="./safeclick-colors-480.webp" camera-orbit="0deg 85deg 90%" field-of-view="30deg" shadow-intensity="0" exposure="1.1" interaction-prompt="none"><span slot="pan-target" hidden></span></model-viewer>
-<figcaption>Interaktives 3D-Konzept · Abweichungen zur Serie möglich</figcaption><p class="model-help" hidden>Für die 3D-Ansicht bitte den lokalen Server aus der Anleitung starten und einen Browser mit WebGL verwenden.</p>
-</figure>
-</section>
-<section class="tint"><div class="wrap block">
-<p class="eyebrow">Für deinen Alltag</p><h2>Wenn das Handy in der Tasche bleibt.</h2>
-<div class="three">
-<article><h3>Blind bedienbar</h3><p>Zwei fühlbare Bewegungen: auf ON drehen, für SOS zusammendrücken. Die Kapsel kommt ohne Display aus.</p></article>
-<article><h3>Kein Ladekabel</h3><p>Das Konzept sieht eine Lithium-Rundzelle vor. Die Laufzeit bei aktiver Nutzung und der Batteriewechsel werden noch geprüft.</p></article>
-<article><h3>Mechanisches OFF</h3><p>Auf OFF trennt der Schalter die Elektronik von der Batterie. Das Gerät ermittelt und sendet in dieser Stellung keinen Standort.</p></article>
+ </div><p class="color-name" role="status" aria-live="polite">Silber</p></div>
+<span class="status" role="status" id="status">3D-Modell wird geladen …</span>
 </div>
-</div></section>
-<section class="wrap block" id="alltag"><p class="eyebrow">Unterwegs</p><h2>Von der Laufrunde bis zum Heimweg.</h2>
-<div class="gallery">
-<figure class="scene"><div class="scene-media"><picture><source media="(max-width: 700px)" srcset="./safeclick-mobile-friends-800.webp"><img src="./safeclick-desktop-friends-1400.webp" loading="lazy" alt="Vier Freunde unterwegs, mit SafeClick an einer Halskette (KI-generiertes Symbolbild)"></picture><span class="credit">KI-generierte Darstellung (Symbolbild)</span></div><figcaption><h3>Spät auf dem Heimweg</h3><p>Wenn du nach dem Ausgehen allein nach Hause gehst und dein Handy tief in der Tasche steckt.</p></figcaption></figure>
-<figure class="scene" hidden><div class="scene-media"><picture><source media="(max-width: 700px)" srcset="./safeclick-mobile-backpack-800.webp"><img src="./safeclick-desktop-backpack-1400.webp" loading="lazy" alt="SafeClick an einem Rucksack in den Bergen (KI-generiertes Symbolbild)"></picture><span class="credit">KI-generierte Darstellung (Symbolbild)</span></div><figcaption><h3>Raus an den See</h3><p>Die Kapsel kann am Rucksack mitkommen, wenn das Handy im Gepäck bleibt.</p></figcaption></figure>
-<figure class="scene" hidden><div class="scene-media"><picture><source media="(max-width: 700px)" srcset="./safeclick-mobile-belt-800.webp"><img src="./safeclick-desktop-belt-1400.webp" loading="lazy" alt="Blauer SafeClick am Gürtel (KI-generiertes Symbolbild)"></picture><span class="credit">KI-generierte Darstellung (Symbolbild)</span></div><figcaption><h3>Eine Runde joggen</h3><p>Am Gürtel getragen bleibt die Kapsel ertastbar, auch wenn du ohne Handytasche losläufst.</p></figcaption></figure>
-<figure class="scene" hidden><div class="scene-media"><picture><source media="(max-width: 700px)" srcset="./safeclick-mobile-keys-800.webp"><img src="./safeclick-desktop-keys-1400.webp" loading="lazy" alt="Dunkler SafeClick am Schlüsselring (KI-generiertes Symbolbild)"></picture><span class="credit">KI-generierte Darstellung (Symbolbild)</span></div><figcaption><h3>Wenn der Handyakku leer ist</h3><p>Am Schlüsselbund bleibt die Kapsel griffbereit. Die geplante Verbindung nutzt die eigene SIM.</p></figcaption></figure>
+<div class="copy" id="ueber"><h2 data-type>Mehr Freiheit im Alltag – mit SafeClick an deiner Seite.</h2><p data-type>SafeClick ist ein kleines, tragbares Gerät mit Standortübertragung bei Bedarf und SOS-Funktion. Ohne eigenes Smartphone. Du entscheidest, wann du SafeClick aktivierst – im ausgeschalteten Zustand findet keine Standortübertragung statt.</p></div>
+</div></main>
 </div>
-<div class="gallery-controls" role="group" aria-label="Alltagsszenarien wechseln"><button type="button" data-gallery="-1" aria-label="Vorheriges Bild">←</button><span id="gallery-status" role="status">1 / 4</span><button type="button" data-gallery="1" aria-label="Nächstes Bild">→</button></div>
+<div class="scene-track">
+<section class="story" id="funktion" aria-label="So funktioniert SafeClick" tabindex="0">
+ <div class="story-label">SO FUNKTIONIERT SAFECLICK</div>
+ 
+ <div class="story-cards">
+  <article class="glass-card" data-slide="0" aria-hidden="true" inert><h2>Ohne Smartphone</h2><p>SafeClick funktioniert unabhängig von deinem Smartphone. So bleibst du auch unterwegs verbunden, ohne ein Handy dabeihaben zu müssen.</p></article>
+  <article class="glass-card" data-slide="1" aria-hidden="true" inert><h2>Standort teilen</h2><p>Nur wenn du dich unsicher fühlst oder deinen Standort teilen möchtest, aktivierst du SafeClick mit einer Drehbewegung. Erst dann beginnt die Standortübertragung an deine ausgewählten Vertrauenspersonen. Keine dauerhafte Ortung im ausgeschalteten Zustand.</p></article>
+  <article class="glass-card" data-slide="2" aria-hidden="true" inert><h2>SOS auf Knopfdruck</h2><p>Wenn du Unterstützung brauchst, kannst du mit der SOS-Taste einen separaten Notruf auslösen. Die Weiterleitung an eine professionelle Notruf- und Serviceleitstelle ist vorgesehen.</p></article>
+ </div>
+ 
+ 
+ <span class="story-error" role="status" hidden>Das 3D-Modell konnte nicht geladen werden. Bitte lade die Seite erneut.</span>
 </section>
-<section class="tint" id="funktion"><div class="wrap block product">
-<div><p class="eyebrow">Funktionsweise · Konzept</p><h2>Drehen.<br>Bei Bedarf drücken.</h2>
-<div class="steps" role="group" aria-label="Bedienschritt auswählen"><button type="button" data-step="0" aria-pressed="true">1 · OFF</button><button type="button" data-step="1" aria-pressed="false">2 · ON</button><button type="button" data-step="2" aria-pressed="false">3 · SOS</button></div>
-<div class="step-copy" aria-live="polite">
-<article data-panel="0"><h3>OFF · Strom mechanisch getrennt</h3><p>Im ausgeschalteten Zustand ist die Elektronik stromlos. Es findet keine Ortung oder Übertragung durch das Gerät statt.</p></article>
-<article data-panel="1" hidden><h3>ON · Verbindung und Standort</h3><p>Vor dem Heimweg oder der Laufrunde auf ON drehen. Rund 30 Sekunden sind der aktuelle Richtwert für Kaltstart und Verbindungsaufbau. Die tatsächliche Zeit hängt unter anderem vom Empfang ab. Nach dem Aufbau ist die Standortfreigabe für ausgewählte Vertrauenspersonen vorgesehen.</p></article>
-<article data-panel="2" hidden><h3>SOS · Gehäuse zusammendrücken</h3><p>Nach dem Verbindungsaufbau löst das Zusammendrücken ein separates SOS aus. Basis soll deine Vertrauenspersonen informieren. Bei Leitstelle ist zusätzlich die Weiterleitung an eine professionelle Leitstelle geplant.</p></article>
-</div></div>
-<figure class="model-card motion-card"><model-viewer id="model" src="./metal-capsule-workflow.glb" alt="3D-Konzept der SafeClick-Bedienschritte" poster="./safeclick-how-off-640.webp" camera-orbit="0deg 85deg 90%" field-of-view="30deg" exposure="1.1" interaction-prompt="none" loading="eager"></model-viewer><figcaption>Animiertes 3D-Konzept</figcaption><p class="model-help" hidden>Die Bedienung ist links beschrieben. Für die Animation siehe lokale Startanleitung.</p></figure>
-</div></section>
-<section class="wrap block product" id="sos">
-<div><p class="eyebrow">Empfängeransicht · Simulation</p><h2>Was deine Vertrauensperson sieht.</h2><p>Nach erfolgreichem Versand soll die Vertrauensperson einen Hinweis und Zugriff auf den freigegebenen Standort erhalten. Kanal und Oberfläche sind noch in Entwicklung.</p>
-<button class="cta" id="simulate" type="button">SOS simulieren</button></div>
-<div class="phone" aria-label="Vorschau auf dem Handy der Vertrauensperson"><span class="phone-top">SafeClick <span>Demo</span></span><div class="message" aria-live="polite"><strong id="message-title">Standortfreigabe</strong><p id="message-text">Eine Vertrauensperson teilt ihren Standort mit dir.</p></div><div class="map" role="img" aria-label="Schematische Karte mit fiktiver Position"><i></i><span>Beispielstandort</span></div></div>
+</div>
+<div class="scene-track">
+<section class="workflow" id="bedienung" aria-label="SafeClick bedienen: drei Schritte">
+ <div class="workflow-panel" data-step="0"><div class="workflow-heading"><h2>Standardposition –<br>keine Übertragung</h2><div class="step-dots" role="group" aria-label="Schritt auswählen"><button type="button" data-goto-step="0" aria-label="Schritt 1" aria-pressed="true" class="active"></button><button type="button" data-goto-step="1" aria-label="Schritt 2" aria-pressed="false"></button><button type="button" data-goto-step="2" aria-label="Schritt 3" aria-pressed="false"></button></div></div><span class="step-watermark" aria-hidden="true">01</span><div class="workflow-copy"><p>SafeClick ist ausgeschaltet.<br>Deine Position wird nicht geteilt.</p></div></div>
+ <div class="workflow-panel" data-step="1" aria-hidden="true" inert><div class="workflow-heading"><h2>Drehen und<br>Standort teilen</h2><div class="step-dots" role="group" aria-label="Schritt auswählen"><button type="button" data-goto-step="0" aria-label="Schritt 1" aria-pressed="false"></button><button type="button" data-goto-step="1" aria-label="Schritt 2" aria-pressed="true" class="active"></button><button type="button" data-goto-step="2" aria-label="Schritt 3" aria-pressed="false"></button></div></div><span class="step-watermark" aria-hidden="true">02</span><div class="workflow-copy"><p>Drehe den vorderen Teil, um SafeClick zu aktivieren. Dein Standort wird an ausgewählte Vertrauenspersonen übertragen.</p></div></div>
+ <div class="workflow-panel" data-step="2" aria-hidden="true" inert><div class="workflow-heading"><h2>Zusammendrücken<br>für SOS</h2><div class="step-dots" role="group" aria-label="Schritt auswählen"><button type="button" data-goto-step="0" aria-label="Schritt 1" aria-pressed="false"></button><button type="button" data-goto-step="1" aria-label="Schritt 2" aria-pressed="false"></button><button type="button" data-goto-step="2" aria-label="Schritt 3" aria-pressed="true" class="active"></button></div></div><span class="step-watermark" aria-hidden="true">03</span><div class="workflow-copy"><p>Schiebe die beiden Gehäuseteile zusammen, um ein separates SOS-Signal auszulösen.</p></div></div>
 </section>
-<section class="tint" id="vergleich"><div class="wrap block"><p class="eyebrow">Im Vergleich</p><h2>Welches Gerät passt zu welchem Moment?</h2>
-<div class="compare">
-<div><h3>AirTag</h3><p>Zum Wiederfinden von Gegenständen über Apples „Wo ist?“-Netzwerk. Der AirTag hat keine eigene SOS-Bedienung.</p></div>
-<div><h3>Smartphone</h3><p>Viele Modelle bieten eine SOS-Funktion, teils über die Seitentasten. Das Handy muss dafür verfügbar und betriebsbereit sein.</p></div>
-<div><h3>LTE-Smartwatch</h3><p>Je nach Modell sind eigenständige SOS-Funktionen möglich. Voraussetzungen hängen von Netz, Tarif und Einrichtung ab. Die Uhr braucht regelmäßiges Laden.</p></div>
-<div><h3>SafeClick <small>Konzept</small></h3><p>Ein eigenes, ertastbares Bedienelement mit geplanter Mobilfunkverbindung. SOS und Standortfreigabe setzen ON und eine aufgebaute Verbindung voraus.</p></div>
-</div></div></section>
-<section class="wrap block" id="tarife"><p class="eyebrow">Geplante Preise</p><h2>Einmal kaufen. Verbunden bleiben.</h2><p class="lede">Das Abo deckt nach aktuellem Konzept die laufende Mobilfunkverbindung über die eigene SIM und die digitalen Dienste. Für SafeClick ist kein zusätzlicher Handyvertrag nötig.</p><div class="plans"><article class="plan"><h3>Basis</h3><p class="amount"><strong>1,99 €</strong> / Monat</p><p>Gerät <strong>49,99 €</strong> einmalig</p><ul><li>Eigene SIM und Mobilfunkverbindung</li><li>Standortfreigabe bei Bedarf</li><li>SOS an ausgewählte Vertrauenspersonen</li></ul><a href="#warteliste" class="cta" data-plan="Basis">Basis in der Demo wählen</a></article>
-<article class="plan"><h3>Leitstelle</h3><p class="amount"><strong>5,99 €</strong> / Monat</p><p>Gerät <strong>49,99 €</strong> einmalig</p><ul><li>Alle Basis-Funktionen</li><li>Zusätzlich geplante Weiterleitung an eine professionelle 24/7-Notrufleitstelle</li></ul><a href="#warteliste" class="cta" data-plan="Leitstelle">Leitstelle in der Demo wählen</a></article></div>
-<p class="note">SafeClick ist in Entwicklung. Preise und Leistungen sind geplant. Die Leitstellen-Anbindung und die endgültigen Vertragsbedingungen stehen noch aus.</p></section>
-<section class="tint" id="warteliste"><div class="wrap block demo"><p class="eyebrow">Preview · Warteliste</p><h2>Vormerkung ausprobieren.</h2><p>Wähle Paket und Farbe für die Vorschau. Die Demo nimmt keine persönlichen Daten an, speichert keine Auswahl und versendet keine E-Mail.</p>
-<div class="demo-fields" aria-label="Wartelisten-Demo">
-<label>Paket<select id="demo-plan"><option>Basis</option><option>Leitstelle</option></select></label>
-<label>Wunschfarbe<select id="demo-color"><option>Silber</option><option>Schwarz</option><option>Rosé</option><option>Stahlblau</option></select></label>
-<label>E-Mail (Beispiel)<input type="email" value="demo@example.invalid" disabled></label>
-<button class="cta" id="demo-submit" type="button">Vormerkung simulieren</button>
-</div><p id="demo-result" role="status"></p></div></section>
-<section class="wrap block founder"><p class="eyebrow">Wer hinter SafeClick steckt</p><h2>Ekaterina und SafeClick.</h2><p>Ekaterina ist die Gründerin von SafeClick. Das Projekt befindet sich in Entwicklung und wird von der CESUS.tech GmbH mit Sitz in Neuss getragen.</p></section>
-<section class="wrap block faq" id="faq"><p class="eyebrow">Gut zu wissen</p><h2>Häufige Fragen</h2><div class="faq-group"><details><summary>Wie löse ich SOS aus?</summary><p>Nach dem Einschalten und Verbindungsaufbau drückst du die beiden Gehäuseteile zusammen. So soll ein separates SOS ausgelöst werden. Die Website zeigt nur eine Simulation.</p></details>
-<details><summary>Wer bekommt meine Nachricht?</summary><p>Bei Basis erhalten ausgewählte Vertrauenspersonen den SOS-Hinweis und Zugriff auf den freigegebenen Standort. Bei Leitstelle soll ein SOS zusätzlich an eine professionelle Leitstelle weitergeleitet werden.</p></details>
-<details><summary>Brauche ich unterwegs ein Handy?</summary><p>Für die Übertragung ist eine eigene SIM im Gerät vorgesehen. Du brauchst dafür unterwegs kein eigenes Smartphone. Das Gerät benötigt Mobilfunkempfang.</p></details>
-<details><summary>Wie lange dauert der Start?</summary><p>Rund 30 Sekunden sind der derzeitige Richtwert für Kaltstart und Verbindungsaufbau. Schalte SafeClick vor dem Losgehen auf ON, damit es Zeit für den Aufbau der Verbindung hat.</p></details>
-<details><summary>Was passiert in der OFF-Stellung?</summary><p>Der mechanische Schalter trennt die Gerätelektronik vom Strom. In dieser Stellung ermittelt und überträgt das Gerät keinen Standort und kann kein SOS senden.</p></details>
-<details><summary>Wie wird SafeClick geladen?</summary><p>Eine Lithium-Rundzelle ist vorgesehen, daher ist kein Ladekabel geplant. Die aktive Laufzeit und die Frage, ob du die Batterie selbst wechseln kannst, werden noch geprüft.</p></details>
-<details><summary>Warum kostet Basis 1,99 € im Monat?</summary><p>Der geplante Beitrag deckt die eigene Mobilfunkverbindung und die digitalen Dienste für Standort und SOS. Ein separater Handyvertrag für SafeClick ist nicht vorgesehen.</p></details>
-<details><summary>Welche Farben sind geplant?</summary><p>Silber, Schwarz, Rosé und Stahlblau. Alle vier Oberflächen lassen sich am 3D-Konzept ausprobieren.</p></details>
-<details><summary>Wann kann ich SafeClick kaufen?</summary><p>SafeClick befindet sich in Entwicklung. Liefertermin, endgültige Maße, Gewicht, Schutzklasse, Auslandsabdeckung und Vertragsbedingungen stehen noch aus. Die Warteliste hier ist eine Vorschau.</p></details></div></section>
-</main>
-<footer><div class="wrap footer"><div><a class="brand" href="#start">SafeClick</a><address>CESUS.tech GmbH<br>Hellersbergstr. 12A · 41460 Neuss</address></div><nav aria-label="Rechtliche Informationen"><a href="./datenschutz.html">Datenschutz</a><a href="./impressum.html">Impressum</a></nav></div></footer>
-<dialog id="preise" aria-labelledby="prices-title"><form method="dialog"><button class="price-close" type="submit" aria-label="Preise schließen" autofocus>×</button></form>
-<p class="eyebrow">Preview · Geplante Preise</p><h2 id="prices-title">Zwei Pakete zur Wahl.</h2><p>Die eigene SIM und die digitalen Dienste sind Teil des geplanten Abos.</p><div class="plans"><article class="plan"><h3>Basis</h3><p class="amount"><strong>1,99 €</strong> / Monat</p><p>Gerät <strong>49,99 €</strong> einmalig</p><ul><li>Eigene SIM und Mobilfunkverbindung</li><li>Standortfreigabe bei Bedarf</li><li>SOS an ausgewählte Vertrauenspersonen</li></ul><a href="#warteliste" class="cta" data-plan="Basis">Basis in der Demo wählen</a></article>
-<article class="plan"><h3>Leitstelle</h3><p class="amount"><strong>5,99 €</strong> / Monat</p><p>Gerät <strong>49,99 €</strong> einmalig</p><ul><li>Alle Basis-Funktionen</li><li>Zusätzlich geplante Weiterleitung an eine professionelle 24/7-Notrufleitstelle</li></ul><a href="#warteliste" class="cta" data-plan="Leitstelle">Leitstelle in der Demo wählen</a></article></div><p class="note">SafeClick ist in Entwicklung. Preise, Vertragsbedingungen und Leistungsumfang können sich ändern.</p></dialog>
-</body></html>
+</div>
+<section class="lifestyle-stage" id="produkt" hidden aria-label="SafeClick im Alltag"><div class="lifestyle-pin"><div class="lifestyle-photo"><div class="lifestyle-frames"><picture><source media="(width <= 760px)" type="image/avif" srcset="./safeclick-mobile-friends-800.avif 800w, ./safeclick-desktop-friends-1400.avif 1400w" sizes="max(100vw, 133.12vh)"><source media="(width <= 760px)" type="image/webp" srcset="./safeclick-mobile-friends-800.webp 800w, ./safeclick-desktop-friends-1400.webp 1400w" sizes="max(100vw, 133.12vh)"><source media="(width > 760px)" type="image/avif" srcset="./safeclick-desktop-friends-960.avif 960w, ./safeclick-desktop-friends-1400.avif 1400w" sizes="max(100vw, 133.12vh)"><source media="(width > 760px)" type="image/webp" srcset="./safeclick-desktop-friends-960.webp 960w, ./safeclick-desktop-friends-1400.webp 1400w" sizes="max(100vw, 133.12vh)"><img src="./91D10E01-B729-4662-91EA-1EA50725B7BD.png" width="1447" height="1087" loading="lazy" decoding="async" alt="Vier Freunde unterwegs, mit SafeClick an einer Halskette"></picture><div class="lifestyle-vignette"><picture><source media="(width <= 760px)" type="image/avif" srcset="./safeclick-mobile-backpack-800.avif 800w, ./safeclick-desktop-backpack-1400.avif 1400w" sizes="max(100vw, 177.68vh)"><source media="(width <= 760px)" type="image/webp" srcset="./safeclick-mobile-backpack-800.webp 800w, ./safeclick-desktop-backpack-1400.webp 1400w" sizes="max(100vw, 177.68vh)"><source media="(width > 760px)" type="image/avif" srcset="./safeclick-desktop-backpack-960.avif 960w, ./safeclick-desktop-backpack-1400.avif 1400w" sizes="max(100vw, 177.68vh)"><source media="(width > 760px)" type="image/webp" srcset="./safeclick-desktop-backpack-960.webp 960w, ./safeclick-desktop-backpack-1400.webp 1400w" sizes="max(100vw, 177.68vh)"><img src="./FF519CCE-5A13-4897-972D-7D5FC6A098EB.png" width="1672" height="941" loading="lazy" decoding="async" alt="SafeClick an einem Wanderrucksack in den Bergen" aria-hidden="true"></picture></div><div class="lifestyle-vignette"><picture><source media="(width <= 760px)" type="image/avif" srcset="./safeclick-mobile-belt-800.avif 800w, ./safeclick-desktop-belt-1400.avif 1400w" sizes="max(100vw, 133.33vh)"><source media="(width <= 760px)" type="image/webp" srcset="./safeclick-mobile-belt-800.webp 800w, ./safeclick-desktop-belt-1400.webp 1400w" sizes="max(100vw, 133.33vh)"><source media="(width > 760px)" type="image/avif" srcset="./safeclick-desktop-belt-960.avif 960w, ./safeclick-desktop-belt-1400.avif 1400w" sizes="max(100vw, 133.33vh)"><source media="(width > 760px)" type="image/webp" srcset="./safeclick-desktop-belt-960.webp 960w, ./safeclick-desktop-belt-1400.webp 1400w" sizes="max(100vw, 133.33vh)"><img src="./67BA35A1-7858-4F6C-B491-BD39B6FD64D9.png" width="1448" height="1086" loading="lazy" decoding="async" alt="Blauer SafeClick am Gürtel einer Frau" aria-hidden="true"></picture></div><picture><source media="(width <= 760px)" type="image/avif" srcset="./safeclick-mobile-keys-800.avif 800w, ./safeclick-desktop-keys-1400.avif 1400w" sizes="max(100vw, 177.68vh)"><source media="(width <= 760px)" type="image/webp" srcset="./safeclick-mobile-keys-800.webp 800w, ./safeclick-desktop-keys-1400.webp 1400w" sizes="max(100vw, 177.68vh)"><source media="(width > 760px)" type="image/avif" srcset="./safeclick-desktop-keys-960.avif 960w, ./safeclick-desktop-keys-1400.avif 1400w" sizes="max(100vw, 177.68vh)"><source media="(width > 760px)" type="image/webp" srcset="./safeclick-desktop-keys-960.webp 960w, ./safeclick-desktop-keys-1400.webp 1400w" sizes="max(100vw, 177.68vh)"><img class="lifestyle-final-photo" src="./B5215473-F4E3-4A83-8054-A05E2FF19E90.png" width="1672" height="941" loading="lazy" decoding="async" alt="Dunkler SafeClick am Schlüsselring" aria-hidden="true"></picture></div><div class="copy lifestyle-copy" aria-hidden="true"><h2>Klein genug für jeden Tag.<br>Wichtig, wenn es darauf ankommt.</h2><p>Mehr Selbstständigkeit für dich. Ein gutes Gefühl für deine Liebsten.</p></div><div class="copy lifestyle-copy lifestyle-phone-copy" aria-hidden="true" hidden><h2>Unabhängig vom Smartphone.</h2><p>Mehr Freiheit und Selbstständigkeit unterwegs.</p></div><div class="copy lifestyle-copy" aria-hidden="true" hidden><h2>Passt zu deinem Stil.</h2><p>Wähle aus vier Farben.</p></div><div class="copy lifestyle-copy" aria-hidden="true" hidden><h2>Trag ihn, wie du magst.</h2><p>Schlicht im Design. Unauffällig im Alltag.</p></div><div class="photo-scroll-hint" aria-hidden="true"><span>Scrollen, um fortzufahren</span><span class="photo-scroll-arrow">↓</span></div><span class="image-credit">KI-generierte Darstellung (Symbolbild)</span></div><div class="lifestyle-nav" role="group" aria-label="Bilder wechseln"><button type="button" data-slide-step="-1" aria-label="Vorheriges Bild" disabled></button><button type="button" data-slide-step="1" aria-label="Nächstes Bild"></button></div><div class="lifestyle-status"><div class="lifestyle-count" role="group" aria-label="Bild auswählen"></div></div></div></section>
+<section class="product-showcase" id="modell-ausprobieren" aria-labelledby="showcase-title">
+ <div class="showcase-content">
+ <h2 id="showcase-title" data-spec-reveal>SafeClick Button</h2>
+ <model-viewer id="showcase-model" src="./metal-capsule-workflow.glb?v=fixed-webgl-viewport-26" alt="SafeClick in 3D. Ziehen zum Drehen." loading="eager" camera-controls disable-zoom disable-pan touch-action="pan-y" camera-orbit="0deg 85deg 90%" field-of-view="30deg" shadow-intensity="0" exposure="1.1" interaction-prompt="none"><span slot="pan-target" hidden></span></model-viewer>
+ <div class="showcase-color-picker">
+  <div class="color-options" role="group" aria-label="Produktfarbe auswählen">
+   <button class="color-swatch" type="button" data-color="silver" aria-label="Silber" aria-pressed="true" style="--swatch:#c3c6c7"></button>
+   <button class="color-swatch" type="button" data-color="black" aria-label="Schwarz" aria-pressed="false" style="--swatch:#3c3e40"></button>
+   <button class="color-swatch" type="button" data-color="rose" aria-label="Rosé" aria-pressed="false" style="--swatch:#d3a198"></button>
+   <button class="color-swatch" type="button" data-color="blue" aria-label="Stahlblau" aria-pressed="false" style="--swatch:#8fb8ce"></button>
+  </div>
+  <p class="color-name" role="status" aria-live="polite">Silber</p>
+ </div>
+ <button class="cta price-cta showcase-price" type="button" aria-haspopup="dialog" data-open-prices>Preise &amp; Reservierung</button>
+ </div>
+</section>
+<section class="technical-specs" id="technische-eigenschaften" aria-labelledby="specs-title">
+ <h2 id="specs-title" data-spec-reveal>Technische Eigenschaften</h2>
+ <ul class="specs-list">
+  <li>
+   <details>
+    <summary>Eigenständige Mobilfunkverbindung</summary>
+    <p>SafeClick verfügt über eine eigene Mobilfunkverbindung und ist für die Nutzung nicht auf ein mitgeführtes Smartphone angewiesen. Im aktivierten Zustand kann das Gerät Standortinformationen und SOS-Meldungen über das Mobilfunknetz übertragen. Die Einrichtung und Verwaltung der Vertrauenspersonen erfolgen über eine separate Einrichtungslösung. Für die Mobilfunkverbindung ist ein Abonnement vorgesehen.</p>
+   </details>
+  </li>
+  <li>
+   <details>
+    <summary>Integrierte Standortbestimmung</summary>
+    <p>SafeClick ist mit einer eigenständigen Standortbestimmung konzipiert. Im ON-Modus kann die ermittelte Position an zuvor ausgewählte Vertrauenspersonen übermittelt werden. Im ausgeschalteten Zustand (OFF) ist die Stromversorgung mechanisch unterbrochen, sodass keine aktive Standortbestimmung oder Standortübertragung stattfindet. Die Genauigkeit der Positionsbestimmung hängt von der eingesetzten Technologie und den Umgebungsbedingungen ab.</p>
+   </details>
+  </li>
+  <li>
+   <details>
+    <summary>Zweistufige Aktivierung</summary>
+    <p>SafeClick wird durch zwei einfache mechanische Bewegungen bedient. Durch Drehen des vorderen Gehäuseteils von OFF auf ON wird das Gerät eingeschaltet und die Standortfreigabe aktiviert. Werden anschließend die beiden Gehäuseteile zusammengedrückt, wird ein separates SOS-Signal ausgelöst. Beim Einschalten aus dem OFF-Modus benötigt das System voraussichtlich etwa 30 Sekunden für den Start und den Verbindungsaufbau. Wer SafeClick bereits vor einer potenziell unsicheren Situation einschaltet, vermeidet diesen initialen Kaltstart bei einer späteren SOS-Auslösung.</p>
+   </details>
+  </li>
+  <li>
+   <details>
+    <summary>Kompaktes Gehäuse</summary>
+    <p>Das kompakte, zylindrische Gehäuse ist für den unauffälligen Einsatz im Alltag gestaltet. SafeClick kann beispielsweise am Schlüsselbund, an einer Tasche oder am Rucksack getragen werden. Die mechanische Bedienung ermöglicht eine Aktivierung direkt am Gerät. Bei der Konstruktion soll außerdem berücksichtigt werden, dass ein unbeabsichtigtes Auslösen des SOS-Signals beim Transport möglichst verhindert wird.</p>
+   </details>
+  </li>
+  <li>
+   <details>
+    <summary>Energieeffiziente Technik</summary>
+    <p>Im OFF-Modus wird die Stromversorgung von SafeClick mechanisch unterbrochen. Dadurch verbraucht die Elektronik in diesem Zustand keine Betriebsenergie. Erst beim Drehen in die ON-Position wird das System mit Strom versorgt und startet die Mobilfunkverbindung. Dieser Kaltstart benötigt voraussichtlich etwa 30 Sekunden. Wie lange die Lithiumbatterie im ON-Modus hält, hängt vom tatsächlichen Energieverbrauch und der Nutzung ab.</p>
+   </details>
+  </li>
+  <li>
+   <details>
+    <summary>Professionelle SOS-Anbindung</summary>
+    <p>Die Weiterleitung von SOS-Meldungen an eine professionelle Notruf- und Serviceleitstelle ist vorgesehen.</p>
+   </details>
+  </li>
+  <li>
+   <details>
+    <summary>SafeClick App &amp; Einrichtung</summary>
+    <p>Für die Einrichtung von SafeClick und die Verwaltung der Vertrauenspersonen ist eine separate Einrichtungslösung vorgesehen.</p>
+   </details>
+  </li>
+ </ul>
+</section>
 
+<section class="faq-section" id="faq" aria-labelledby="faq-title">
+ <h2 id="faq-title">Häufige Fragen</h2>
+ <div class="faq-content">
+  <div class="faq-group">
+   <h3>Nutzung im Alltag</h3>
+   <details>
+    <summary class="faq-question">Was ist SafeClick?</summary>
+    <p>SafeClick ist ein kleines, tragbares Gerät in Entwicklung. Es ist dafür konzipiert, bei Bedarf den Standort mit ausgewählten Vertrauenspersonen zu teilen und ein separates SOS-Signal auszulösen.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Brauche ich unterwegs ein eigenes Smartphone?</summary>
+    <p>Für die Nutzung unterwegs ist kein mitgeführtes Smartphone vorgesehen. SafeClick nutzt eine eigene Mobilfunkverbindung. Für die Ersteinrichtung und die Verwaltung der Vertrauenspersonen ist eine separate Einrichtungslösung geplant.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Wie schalte ich SafeClick ein und aus?</summary>
+    <p>Drehe das vordere Gehäuseteil von OFF auf ON. Damit schaltest du das Gerät ein und aktivierst die Standortfreigabe. Drehst du zurück auf OFF, wird die Stromversorgung mechanisch unterbrochen.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Ist SafeClick nach dem Einschalten sofort bereit?</summary>
+    <p>Aus dem OFF-Modus dauert der Start mit Verbindungsaufbau voraussichtlich etwa 30 Sekunden. Das ist eine Schätzung für den aktuellen Entwicklungsstand.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Wo kann ich SafeClick tragen und welche Farben sind geplant?</summary>
+    <p>Das kompakte Gehäuse ist zum Tragen am Schlüsselbund, an einer Tasche oder am Rucksack gedacht. Geplant sind Silber, Schwarz, Rosé und Stahlblau.</p>
+   </details>
+  </div>
+  <div class="faq-group">
+   <h3>SOS und Verbindung</h3>
+   <details>
+    <summary class="faq-question">Wie löse ich ein SOS aus?</summary>
+    <p>Drehe SafeClick zuerst auf ON. Durch Zusammendrücken der Gehäuseteile löst du dann ein separates SOS-Signal aus. Im OFF-Modus kann das Gerät kein Signal senden.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Wer erhält die Standortfreigabe und was unterscheidet die SOS-Pakete?</summary>
+    <p>Die Standortfreigabe ist für zuvor ausgewählte Vertrauenspersonen vorgesehen. Das Basis-Paket umfasst keine professionelle Notrufleitstelle. Im zweiten Paket ist die Weiterleitung von SOS-Meldungen an eine professionelle 24/7-Notrufleitstelle geplant. Der genaue Ablauf der SOS-Benachrichtigungen steht noch nicht endgültig fest.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Funktioniert SafeClick ohne Mobilfunkempfang oder im Ausland?</summary>
+    <p>Für die Übertragung von Standortdaten und SOS-Meldungen benötigt das Gerät eine Mobilfunkverbindung. Welche Länder und Netze zum Start unterstützt werden, steht noch nicht fest.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Wie genau ist die Standortbestimmung?</summary>
+    <p>Die Genauigkeit hängt von der eingesetzten Standorttechnik und den Umgebungsbedingungen ab. Verbindliche Angaben zur Genauigkeit liegen noch nicht vor.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Kann ich auf dieser Website einen echten Notruf auslösen?</summary>
+    <p>Die 3D-Ansicht und die gezeigten OFF-, ON- und SOS-Funktionen dienen der Demonstration. Über diese Website wird kein Notruf ausgelöst.</p>
+   </details>
+  </div>
+  <div class="faq-group">
+   <h3>Preise und Reservierung</h3>
+   <details>
+    <summary class="faq-question">Wie viel kostet SafeClick?</summary>
+    <p>Der geplante Gerätepreis beträgt in beiden Paketen einmalig 49,99 €. Das Basis-Paket ohne Notrufleitstelle kostet 1,99 € pro Monat. Das Paket mit geplanter 24/7-Notrufleitstelle kostet 5,99 € pro Monat. Alle Beträge verstehen sich inklusive MwSt.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Was ist im Abo enthalten und brauche ich einen eigenen SIM-Vertrag?</summary>
+    <p>Die eigenständige Mobilfunkverbindung inklusive SIM ist für beide Pakete vorgesehen. Das zweite Paket ergänzt die geplante Weiterleitung an eine professionelle Notrufleitstelle.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Gibt es eine Mindestlaufzeit und kann ich kündigen?</summary>
+    <p>Für beide Pakete sind eine monatliche Kündigung und keine Mindestvertragslaufzeit vorgesehen. Die endgültigen Vertragsbedingungen stehen noch nicht fest.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Kann ich schon bestellen oder verbindlich reservieren?</summary>
+    <p>SafeClick befindet sich in der Entwicklung und ist noch nicht erhältlich. Im Preisfenster kannst du ein Paket und deine Wunschfarbe in der Vorschau auswählen. Eine Anmeldung für die Warteliste ist derzeit noch nicht möglich. Die Vorschau löst keine Zahlung aus.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Wann wird SafeClick geliefert und was kostet der Versand?</summary>
+    <p>Ein verbindlicher Liefertermin und die Versandkosten stehen noch nicht fest. Die Versandkosten werden vor einer verbindlichen Bestellung angegeben.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Wie funktionieren Rückgabe, Garantie und Paketwechsel?</summary>
+    <p>Informationen zu Rückgabe, Garantie und einem möglichen Wechsel zwischen den Paketen werden mit den endgültigen Verkaufs- und Vertragsbedingungen ergänzt.</p>
+   </details>
+  </div>
+  <div class="faq-group">
+   <h3>Akku, Datenschutz und Kontakt</h3>
+   <details>
+    <summary class="faq-question">Wie lange hält der Akku und wie wird er geladen?</summary>
+    <p>Im OFF-Modus ist die Stromversorgung mechanisch unterbrochen. Die Laufzeit im ON-Modus hängt von Nutzung und Verbrauch ab. Verbindliche Angaben zur Laufzeit und zur Lademethode sind noch offen.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Ist SafeClick wasserdicht?</summary>
+    <p>Eine bestätigte IP-Schutzklasse liegt noch nicht vor. Angaben zum Schutz vor Wasser und Staub folgen mit den finalen Gerätedaten.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Wird mein Standort dauerhaft erfasst?</summary>
+    <p>Im OFF-Modus findet keine aktive Standortbestimmung oder Standortübertragung statt. Im ON-Modus ist eine Standortfreigabe an zuvor ausgewählte Vertrauenspersonen vorgesehen.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Welche Standortdaten erfasst die Website?</summary>
+    <p>Diese Informationswebsite fragt keinen Standort über die Standortfunktion des Browsers ab. Für das spätere Gerät und die Einrichtungslösung wird es eigene Informationen zur Datenverarbeitung geben. Mehr zur Website steht in der <a href="./datenschutz.html">Datenschutzerklärung</a>.</p>
+   </details>
+   <details>
+    <summary class="faq-question">Wo kann ich eine weitere Frage stellen?</summary>
+    <p>Schreib uns an <a href="mailto:contact@cesus.tech">contact@cesus.tech</a>.</p>
+   </details>
+  </div>
+  <button class="cta faq-prices" type="button" aria-haspopup="dialog" data-open-prices>Preise &amp; Reservierung</button>
+ </div>
+</section>
+<footer class="site-footer">
+ <div class="footer-contact">
+  <div><p class="footer-company">CESUS.tech GmbH</p><address><span class="footer-address-line">Hellersbergstr. 12A</span><span class="footer-address-line">41460 Neuss</span><span class="footer-address-line">Deutschland</span></address></div>
+  <a class="footer-email" href="mailto:contact@cesus.tech">contact@cesus.tech</a>
+ </div>
+ <div class="footer-bottom">
+  <p class="footer-copyright">© 2026 SafeClick</p>
+  <nav class="footer-links" aria-label="Datenschutz und Cookies"><a href="./datenschutz.html">Datenschutz</a><a href="./impressum.html">Impressum</a></nav>
+ </div>
+</footer>
+<dialog class="price-dialog" id="preise" aria-labelledby="prices-title">
+ <form method="dialog"><button class="price-close" type="submit" aria-label="Preise schließen" autofocus></button></form>
+ <h2 id="prices-title">Preise &amp; Abonnement</h2>
+ <p class="price-intro">Preview · Ein Gerät. Zwei geplante Abos zur Wahl.</p>
+ <p class="price-intro">Die eigene SIM und die digitalen Dienste sind Teil des geplanten Abos. Ein zusätzlicher Handyvertrag ist dafür nicht erforderlich. SafeClick befindet sich in Entwicklung.</p>
+ <div class="price-panel">
+  <div class="price-packages" id="reservation-packages">
+   <article class="price-package">
+    <h3>Basis</h3>
+    <p class="plan-monthly"><strong>1,99 €</strong><span>pro Monat</span></p>
+    <ul class="price-benefits plan-features" role="list">
+     <li>Eigene SIM-Karte</li>
+     <li>Mobilfunkverbindung</li>
+     <li>Standortfreigabe</li>
+     <li>SOS an Vertrauenspersonen</li>
+    </ul>
+    <p class="plan-annual">23,88 € für 12 Monate</p>
+    <p class="plan-device">Gerät: <strong>49,99 €</strong> einmalig</p>
+    <a class="cta" href="#reservation-form" data-reserve-package="Basis-Paket">Basis-Paket reservieren</a>
+   </article>
+   <article class="price-package">
+    <h3>Leitstelle</h3>
+    <p class="plan-monthly"><strong>5,99 €</strong><span>pro Monat</span></p>
+    <ul class="price-benefits plan-features" role="list">
+     <li>Alle Basis-Funktionen</li>
+     <li>Geplante 24/7-Notrufleitstelle</li>
+     <li>Professionelle Unterstützung im Alarmfall</li>
+    </ul>
+    <p class="plan-annual">71,88 € für 12 Monate</p>
+    <p class="plan-device">Gerät: <strong>49,99 €</strong> einmalig</p>
+    <a class="cta" href="#reservation-form" data-reserve-package="Paket mit Leitstelle">Paket mit Leitstelle reservieren</a>
+   </article>
+  </div>
+  <ul class="price-benefits">
+   <li>Alle Preise inkl. MwSt.</li>
+   <li>Geplant: keine Mindestvertragslaufzeit, monatlich kündbar</li>
+  </ul>
+  <p>Die Versandkosten stehen noch nicht fest und werden vor einer verbindlichen Bestellung angegeben. Die Abopreise und die Anbindung an die Notrufleitstelle stehen unter dem Vorbehalt der technischen und wirtschaftlichen Umsetzung.</p>
+  <p class="reservation-note">Kostenlos. Keine Zahlung. Keine Kaufverpflichtung.</p>
+   <section id="reservation-form" aria-labelledby="reservation-title" style="margin-top:24px;border-top:1px solid #e4e4e8;padding-top:24px">
+    <h3 id="reservation-title" tabindex="-1" style="font-size:24px;margin:0 0 8px">SafeClick reservieren</h3>
+    <p><strong>Gewähltes Paket</strong><br><span id="reservation-package">Bitte wähle oben ein Paket aus.</span></p>
+    <p>Wähle deine Wunschfarbe in dieser Demo. Die Vorschau sammelt und versendet keine Daten.</p>
+    <div id="reservation-fields">
+     <fieldset style="border:0;padding:0;margin:20px 0"><legend style="font-weight:600;margin-bottom:12px">Produktfarbe</legend>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+       <label class="reserve-option"><input type="radio" name="PRODUKTFARBE" value="Silber" checked><span style="background:#c3c6c7"></span>Silber</label>
+       <label class="reserve-option"><input type="radio" name="PRODUKTFARBE" value="Schwarz"><span style="background:#3c3e40"></span>Schwarz</label>
+       <label class="reserve-option"><input type="radio" name="PRODUKTFARBE" value="Rosé"><span style="background:#d3a198"></span>Rosé</label>
+       <label class="reserve-option"><input type="radio" name="PRODUKTFARBE" value="Stahlblau"><span style="background:#8fb8ce"></span>Stahlblau</label>
+      </div>
+     </fieldset>
+     <label for="reservation-email" style="display:block;font-weight:600;margin-bottom:8px">E-Mail-Adresse *</label>
+     <input id="reservation-email" type="email" placeholder="name@beispiel.de" disabled autocomplete="off" style="width:100%;padding:14px;border:1px solid #c3c6c7;border-radius:12px;font:inherit;background:var(--paper)">
+     <label style="display:flex;align-items:flex-start;gap:10px;margin:18px 0;font-size:14px"><input type="checkbox" disabled> <span>Ich möchte mich unverbindlich für SafeClick vormerken lassen und per E-Mail über den Produktstart informiert werden. Die <a href="./datenschutz.html" style="display:inline;font:inherit;color:inherit;vertical-align:baseline;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px">Datenschutzerklärung</a> habe ich zur Kenntnis genommen.</span></label>
+     <button class="cta" type="button" disabled style="width:100%;white-space:normal;opacity:.65;cursor:not-allowed;transform:none">Jetzt reservieren</button>
+     <p style="text-align:center;font-size:.875em">Kostenlos · Keine Zahlung · Keine Kaufverpflichtung</p>
+    </div>
+    <a id="reservation-back" href="#reservation-packages" style="border:0;background:transparent;color:var(--blue);text-decoration:underline;cursor:pointer;padding:12px 0">Zurück zur Preisübersicht</a>
+   </section>
+ </div>
+</dialog>
+<p data-cookie-feedback role="status"></p>
+<script>
+const reservationDialog=document.querySelector('#preise');
+const packageButtons=[...document.querySelectorAll('[data-reserve-package]')];
+const reservationSection=document.querySelector('#reservation-form');
+const reservationTitle=document.querySelector('#reservation-title');
+const reservationPackage=document.querySelector('#reservation-package');
+const reservationBack=document.querySelector('#reservation-back');
+let selectedPackageLink=null;
+packageButtons.forEach(link=>link.addEventListener('click',event=>{
+ event.preventDefault();
+ const selected=document.querySelector('.color-swatch[aria-pressed="true"]');
+ const colorMap={silver:'Silber',black:'Schwarz',rose:'Rosé',blue:'Stahlblau'};
+ if(selected){
+  const choice=Array.from(reservationSection.querySelectorAll('input[type="radio"]')).find(el=>el.value===colorMap[selected.dataset.color]);
+  if(choice)choice.checked=true;
+ }
+ selectedPackageLink=link;
+ reservationPackage.textContent=link.dataset.reservePackage;
+ reservationTitle.focus({preventScroll:true});
+ const top=reservationDialog.scrollTop+reservationTitle.getBoundingClientRect().top-reservationDialog.getBoundingClientRect().top-20;
+ reservationDialog.scrollTo({top,behavior:'instant'});
+}));
+reservationBack.addEventListener('click',event=>{
+ if(!selectedPackageLink)return;
+ event.preventDefault();
+ selectedPackageLink.focus();
+});
+reservationDialog.addEventListener('close',()=>{
+ selectedPackageLink=null;
+ reservationPackage.textContent='Bitte wähle oben ein Paket aus.';
+ reservationDialog.scrollTop=0;
+});
+function fitHero(){
+ const screen=document.querySelector('.screen'),header=document.querySelector('.header'),heading=document.querySelector('.heading'),copy=document.querySelector('.copy');
+ const available=screen.clientHeight;
+ const textHeight=heading.getBoundingClientRect().height+copy.getBoundingClientRect().height;
+ const minimumModel=innerWidth<=760?340:390;
+ let top=Math.min(160,Math.max(96,available*.16)),bottom=Math.max(32,Math.min(80,available*.08));
+ let free=available-textHeight-minimumModel-top-bottom;
+ if(free<0){const d=Math.min(top-88,-free);top-=d;free+=d}
+ if(free<0){const d=Math.min(bottom-32,-free);bottom-=d;free+=d}
+ screen.style.setProperty('--hero-top',`${top}px`);
+ screen.style.setProperty('--hero-bottom',`${bottom}px`);
+ screen.style.setProperty('--model-gap',`${Math.max(0,Math.min(80,free/2))}px`);
+}
+const heroObserver=new ResizeObserver(fitHero);
+['.screen','.header','.heading','.copy'].forEach(selector=>heroObserver.observe(document.querySelector(selector)));
+fitHero();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function startEntrance(){if(!reduced){
+  const ease='cubic-bezier(.16,1,.3,1)';
+  const animate=(el,frames,options)=>el.animate(frames,{fill:'backwards',easing:ease,...options});
+  const specsBlocks=[...document.querySelectorAll('[data-spec-reveal]')],revealedSpecs=new Set();
+  const textBlocks=[...document.querySelectorAll('[data-type]'),...specsBlocks];
+  textBlocks.forEach(el=>{el.dataset.original=el.textContent;el.setAttribute('aria-label',el.textContent)});
+  function revealLines(withMotion){
+    textBlocks.forEach(el=>{el.textContent=el.dataset.original});
+    textBlocks.forEach((el,blockIndex)=>{
+      const text=el.textContent,node=el.firstChild,range=document.createRange(),groups=[];
+      for(let i=0;i<text.length;i++){
+        if(/\s/.test(text[i]))continue;
+        range.setStart(node,i);range.setEnd(node,i+1);
+        const rect=range.getBoundingClientRect(),last=groups.at(-1);
+        if(last&&Math.abs(last.top-rect.top)<2)last.end=i+1;
+        else groups.push({top:rect.top,height:rect.height,start:i,end:i+1});
+      }
+      const reserve=document.createElement('span');reserve.className='line-reserve';reserve.textContent=text;reserve.setAttribute('aria-hidden','true');el.replaceChildren(reserve);el.classList.add('line-reveal');
+      const bounds=el.getBoundingClientRect();
+      groups.forEach((group,lineIndex)=>{
+        const mask=document.createElement('span');mask.className='line-mask';mask.setAttribute('aria-hidden','true');const lineHeight=parseFloat(getComputedStyle(el).lineHeight);mask.style.lineHeight=`${lineHeight}px`;mask.style.top=`${group.top-bounds.top-(lineHeight-group.height)/2}px`;
+        const line=document.createElement('span');line.className='line-text';line.textContent=text.slice(group.start,group.end);mask.append(line);el.append(mask);
+        if(el.hasAttribute('data-spec-reveal')&&!revealedSpecs.has(el)){line.style.opacity='0';line.style.transform='translateY(125%)'}
+        if(withMotion&&!el.hasAttribute('data-spec-reveal'))animate(line,[{transform:'translateY(125%)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:950,delay:140+blockIndex*160+lineIndex*115});
+      });
+    });
+    fitHero();
+  }
+  revealLines(true);
+  const specsObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+    const el=entry.target;revealedSpecs.add(el);el.classList.add('is-revealed');
+    el.querySelectorAll('.line-text').forEach((line,index)=>{line.style.opacity='1';line.style.transform='none';animate(line,[{transform:'translateY(125%)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:950,delay:140+index*115})});
+    specsObserver.unobserve(el);
+  })},{threshold:.2});
+  specsBlocks.forEach(el=>specsObserver.observe(el));
+  let previousWidth=innerWidth,resizeTimer;
+  window.addEventListener('resize',()=>{if(previousWidth===innerWidth)return;previousWidth=innerWidth;clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>revealLines(false),100)});
+  document.querySelectorAll('.nav>a,.menu-toggle').forEach((el,i)=>animate(el,[{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'translateY(0)'}],{duration:850,delay:800+i*65}));
+  const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){animate(entry.target,[{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'translateY(0)'}],{duration:900});observer.unobserve(entry.target)}})},{threshold:.12});
+  document.querySelectorAll('.details h2,.step,.legal details').forEach(el=>observer.observe(el));
+}
+}
+document.addEventListener('site-ready',()=>document.fonts.ready.then(startEntrance),{once:true});
+const model=document.querySelector('#model'),status=document.querySelector('#status');model.addEventListener('load',()=>{status.hidden=true});model.addEventListener('error',()=>{status.textContent='Das 3D-Modell konnte nicht geladen werden. Bitte lade die Seite erneut.'});
+const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');
+function setMenuOpen(open){toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');nav.classList.toggle('open',open)}
+toggle.addEventListener('click',()=>setMenuOpen(toggle.getAttribute('aria-expanded')!=='true'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){setMenuOpen(false);toggle.focus()}});
 
+</script>
+<script src="./experience.js?v=faq-motion-1"></script>
+</body>
+</html>
