@@ -344,7 +344,7 @@ footer.site-footer{padding-top:40px}
 /* Audit additions use the existing typography, colors and section gutters. */
 .opening-note{position:fixed;z-index:5;left:var(--page-gutter,6%);bottom:clamp(72px,12vh,140px);max-width:min(38rem,88vw);color:#fff;text-shadow:0 2px 14px #000;background:linear-gradient(90deg,#08090b9e,#08090b12);padding:16px;border-radius:16px;transition:opacity .2s}
 .opening-note p{font-size:clamp(25px,4vw,47px);line-height:1.04;font-weight:700;letter-spacing:-.05em;margin:0 0 10px}
-.opening-note span{display:block;margin-bottom:12px}
+.opening-note > span{display:block;margin-bottom:12px}
 .opening-note a{display:inline-flex;align-items:center;min-height:44px;margin-left:12px}
 .opening-note.has-scrolled:not(:focus-within),.opening-stage:not(.is-transitioning) .opening-note{visibility:hidden;opacity:0}
 .opening-stage .image-credit,.lifestyle-photo .image-credit{background:#08090bc7;color:white;padding:6px 10px;border-radius:99px}
