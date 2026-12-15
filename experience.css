@@ -454,3 +454,10 @@ footer.site-footer{padding-top:40px}
  .audit-location-summary{padding:4px 7px!important}
  .audit-location-summary small{font-size:8px}
 }
+
+/* Fade the fixed header into the page instead of cutting off the photo. */
+.past-opening .header{
+ background:linear-gradient(to bottom,rgba(241,240,248,.92) 0%,rgba(241,240,248,.62) 42%,rgba(241,240,248,0) 100%);
+ backdrop-filter:none;
+ -webkit-backdrop-filter:none;
+}
