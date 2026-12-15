@@ -504,3 +504,11 @@ footer.site-footer{padding-top:40px}
  .audit-location-summary{margin-top:7px;padding:6px 8px!important}
  .audit-app-tabs{min-height:44px;padding:5px 10px}
 }
+
+/* Refine the phone proportions without pushing the preview below the fold. */
+@media (min-width:761px){
+ .audit-content h2:has(+ .audit-sos){margin-bottom:0}
+ .audit-phone{width:min(100%,240px)}
+ .audit-phone-screen{height:430px!important}
+ .audit-map{height:clamp(86px,11svh,105px)!important}
+}
