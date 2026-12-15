@@ -423,9 +423,26 @@ footer.site-footer{padding-top:40px}
  .audit-content h2:has(+ .audit-sos){margin-bottom:clamp(18px,3svh,32px)}
  .audit-content .audit-sos{gap:clamp(24px,4vw,60px)}
  .audit-phone{width:min(100%,320px)}
- .audit-phone-screen{height:min(430px,calc(100svh - 340px));min-height:350px}
+ .audit-phone-screen{height:360px;min-height:0}
  .audit-app-content{min-height:0;overflow:auto;scrollbar-width:thin;padding:12px 12px 10px}
  .audit-map{height:clamp(105px,14svh,125px)}
  .audit-location-heading{margin-top:12px}
  .audit-alert-card{padding:11px}
+}
+
+@media (min-width:761px){
+ .audit-phone-screen{height:360px!important;min-height:0!important}
+ .audit-phone-status{height:28px;padding-top:7px}
+ .audit-app-header{min-height:44px;padding:5px 12px}
+ .audit-app-icon{width:30px;height:30px}
+ .audit-app-avatar{width:27px;height:27px}
+ .audit-app-content{padding:8px 10px 6px}
+ .audit-demo-label{margin-bottom:6px}
+ .audit-alert-card{padding:8px 9px}
+ .audit-alert-card p{margin:7px 0 5px;font-size:12px}
+ .audit-location-heading{margin:8px 1px 5px}
+ .audit-map{height:82px}
+ .audit-location-summary{margin-top:6px;padding:7px 8px}
+ .audit-app-tabs{min-height:38px;padding:4px 10px}
+ .audit-app-tabs span{min-width:48px}
 }
