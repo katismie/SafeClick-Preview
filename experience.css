@@ -423,7 +423,7 @@ footer.site-footer{padding-top:40px}
  .audit-content h2:has(+ .audit-sos){margin-bottom:clamp(18px,3svh,32px)}
  .audit-content .audit-sos{gap:clamp(24px,4vw,60px)}
  .audit-phone{width:min(100%,320px)}
- .audit-phone-screen{height:min(460px,calc(100svh - 260px));min-height:400px}
+ .audit-phone-screen{height:min(430px,calc(100svh - 340px));min-height:350px}
  .audit-app-content{min-height:0;overflow:auto;scrollbar-width:thin;padding:12px 12px 10px}
  .audit-map{height:clamp(105px,14svh,125px)}
  .audit-location-heading{margin-top:12px}
