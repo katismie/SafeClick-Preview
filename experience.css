@@ -485,3 +485,22 @@ footer.site-footer{padding-top:40px}
  -webkit-backdrop-filter:none!important;
 }
 .past-opening .header::before{display:none!important;content:none!important}
+
+
+/* Use a portrait-sized handset while keeping the full section in a laptop viewport. */
+@media (min-width:761px){
+ .audit-content h2:has(+ .audit-sos){margin-bottom:14px}
+ .audit-content .audit-sos{gap:clamp(24px,4vw,60px)}
+ .audit-phone{width:min(100%,270px)}
+ .audit-phone-screen{height:clamp(450px,calc(100svh - 310px),510px)!important;min-height:0!important}
+ .audit-phone-status{height:32px;padding-top:9px}
+ .audit-app-header{min-height:50px;padding:6px 12px}
+ .audit-app-content{padding:9px 10px 7px!important;overflow:hidden!important}
+ .audit-demo-label{margin-bottom:8px}
+ .audit-alert-card{padding:9px}
+ .audit-alert-card p{margin:7px 0 5px}
+ .audit-location-heading{margin:9px 1px 6px}
+ .audit-map{height:clamp(90px,12svh,120px)!important}
+ .audit-location-summary{margin-top:7px;padding:6px 8px!important}
+ .audit-app-tabs{min-height:44px;padding:5px 10px}
+}
