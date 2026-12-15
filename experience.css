@@ -519,3 +519,8 @@ footer.site-footer{padding-top:40px}
  .audit-phone{width:min(100%,260px)}
  .audit-phone-screen{height:465px!important}
 }
+
+/* Add clear separation after the comparison cards. */
+@media (min-width:761px){
+ .audit-content h2:has(+ .audit-sos){margin-top:clamp(80px,9svh,104px)}
+}
