@@ -461,3 +461,19 @@ footer.site-footer{padding-top:40px}
  backdrop-filter:none;
  -webkit-backdrop-filter:none;
 }
+
+/* Let the header fade continue over the image below its own box. */
+.past-opening .header{
+ position:fixed;
+ isolation:isolate;
+ background:transparent!important;
+}
+.past-opening .header::before{
+ content:"";
+ position:absolute;
+ inset:0 0 -110px;
+ z-index:0;
+ pointer-events:none;
+ background:linear-gradient(to bottom,rgba(241,240,248,.92) 0%,rgba(241,240,248,.62) 38%,rgba(241,240,248,0) 100%);
+}
+.past-opening .header>*{position:relative;z-index:1}
