@@ -526,3 +526,8 @@ footer.site-footer{padding-top:40px}
 }
 
 #produkt .showcase-content{min-height:440px}#produkt{min-height:640px}#produkt #showcase-title{margin-bottom:10px}#model-concept{margin-bottom:16px}
+
+@media(min-width:761px){
+ .audit-sos-copy > p:first-child{font-size:clamp(18px,1.6vw,22px);line-height:1.5}
+ .audit-sos-copy > .audit-demo-note{font-size:clamp(16px,1.35vw,18px);line-height:1.55}
+}
