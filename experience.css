@@ -512,3 +512,10 @@ footer.site-footer{padding-top:40px}
  .audit-phone-screen{height:430px!important}
  .audit-map{height:clamp(86px,11svh,105px)!important}
 }
+
+/* Raise the section title and enlarge the app phone beneath it. */
+@media (min-width:761px){
+ .audit-content h2:has(+ .audit-sos){transform:translateY(-28px)}
+ .audit-phone{width:min(100%,260px)}
+ .audit-phone-screen{height:465px!important}
+}
