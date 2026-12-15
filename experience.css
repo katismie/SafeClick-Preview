@@ -171,7 +171,7 @@ footer.site-footer.reveal-ready.is-visible{opacity:1;transform:none}
 
 /* Compact section rhythm and a product group centered in the viewport. */
 .product-showcase{margin-block:80px;display:flex;align-items:center;justify-content:center;padding-block:104px}
-.showcase-content{width:100%;max-width:1120px;height:min(640px,100%);min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;text-align:center;margin-inline:auto}
+.showcase-content{width:100%;max-width:1120px;height:min(640px,100%);min-height:0;display:grid;grid-template-rows:auto auto minmax(180px,1fr) auto auto;text-align:center;margin-inline:auto}
 .product-showcase h2{margin-bottom:40px}
 .showcase-color-picker{margin-top:16px}
 .showcase-color-picker .color-name{margin-top:12px}
@@ -524,3 +524,5 @@ footer.site-footer{padding-top:40px}
 @media (min-width:761px){
  .audit-content h2:has(+ .audit-sos){margin-top:clamp(80px,9svh,104px)}
 }
+
+#produkt .showcase-content{min-height:440px}#produkt{min-height:640px}#produkt #showcase-title{margin-bottom:10px}#model-concept{margin-bottom:16px}
