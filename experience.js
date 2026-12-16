@@ -81,13 +81,29 @@ lifestylePin.addEventListener('keydown',event=>{
  const available=slideButtons.find(button=>!button.disabled);
  available?.focus({preventScroll:true});
 });
-lifestylePhoto.addEventListener('wheel',event=>{
- if(event.ctrlKey||Math.abs(event.deltaX)<=1.5*Math.abs(event.deltaY))return;
+// Listen on the entire gallery, including the caption, arrows and progress bars.
+let swipeDistance=0, swipeUsed=false;
+lifestylePin.addEventListener('wheel',event=>{
+ if(event.ctrlKey||event.metaKey||event.defaultPrevented)return;
+ const unit=event.deltaMode===1?16:event.deltaMode===2?innerWidth:1;
+ const shifted=event.shiftKey&&!event.deltaX;
+ const dx=(shifted?event.deltaY:event.deltaX)*unit;
+ const dy=shifted?0:event.deltaY*unit;
+ if(!dx||Math.abs(dx)<=Math.abs(dy))return;
  if(event.cancelable)event.preventDefault();
+ event.stopPropagation();
  const now=performance.now();
- const startsGesture=now-lastHorizontalWheel>180;
+ if(now-lastHorizontalWheel>150||Math.sign(dx)!==Math.sign(swipeDistance)){
+  swipeDistance=0;
+  swipeUsed=false;
+ }
  lastHorizontalWheel=now;
- if(startsGesture)moveLifestyleSlide(Math.sign(event.deltaX));
+ swipeDistance+=dx;
+ if(swipeUsed||Math.abs(swipeDistance)<18)return;
+ const direction=Math.sign(swipeDistance);
+ if(activeSlide+direction<0||activeSlide+direction>=slidePhotos.length)return;
+ swipeUsed=true;
+ moveLifestyleSlide(direction);
 },{passive:false});
 const photoReady=lifestyle.querySelector('img').hasAttribute('src');lifestyle.hidden=!photoReady;
 function lifestyleTop(){return lifestyle.getBoundingClientRect().top+scrollY}
