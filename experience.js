@@ -147,6 +147,7 @@ function paint(state){
   const photoOpacity=1-smooth(.44,.7,reveal);
   openingPhoto.style.opacity=String(photoOpacity);
   openingStage.style.setProperty('--opening-photo-opacity',String(photoOpacity));
+  openingStage.style.setProperty('--opening-backdrop',String(1-smooth(.2,.44,reveal)));
   const headerChannel=Math.round(255*photoOpacity);
   const screen=brand.closest('.screen');
   screen.style.setProperty('--opening-header-color',`rgb(${headerChannel} ${headerChannel} ${headerChannel})`);
