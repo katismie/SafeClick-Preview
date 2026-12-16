@@ -560,8 +560,9 @@ footer.site-footer{padding-top:40px}
 
 
 @media(max-width:760px){
- .opening-stage.is-transitioning .opening-photo{height:100svh;object-position:54% center}
- .opening-stage .opening-note > p,.opening-stage .opening-note > button{display:none}
+ .opening-stage.is-transitioning .opening-photo{height:min(100svh,calc(122svh - 168px));object-position:54% center}
+ .opening-stage .opening-note > p{display:block;font-size:clamp(19px,5.6vw,26px);line-height:1.15;letter-spacing:-.04em;margin:0 0 2px}
+ .opening-stage .opening-note > button{display:none}
  .opening-stage .opening-note > span{position:fixed;top:61px;left:6%;width:auto;white-space:nowrap;text-align:left;font-size:clamp(14px,3.8vw,18px);font-weight:500;line-height:1.3;text-shadow:0 1px 5px #000b;pointer-events:none}
  .opening-stage .opening-note{text-align:center;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 29px)}
  .opening-stage .opening-note a{font-size:16px;margin:0;padding:0 16px;font-weight:500}
