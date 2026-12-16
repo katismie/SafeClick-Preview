@@ -236,7 +236,7 @@ function updateCards(state){
  phase=Math.round(state);story.dataset.slide=state<.3?'hero':String(Math.max(0,Math.round(state)-1));document.body.dataset.phase=phase;
 }
 function updateSteps(state){
- const weights=[smooth(3.25,4,state)*(1-smooth(4.15,5,state)),smooth(4.15,5,state)*(1-smooth(5.15,6,state)),smooth(5.15,6,state)];
+ const weights=[smooth(3.25,4,state)*(1-smooth(4.04,4.96,state)),smooth(4.04,4.96,state)*(1-smooth(5.04,5.96,state)),smooth(5.04,5.96,state)];
  stepPanels.forEach((panel,i)=>{const opacity=weights[i]*(1-smooth(6,7,state));panel.style.opacity=String(opacity);[...panel.children].forEach(child=>{child.style.opacity=String(opacity)});panel.style.visibility=opacity>.001?'visible':'hidden';panel.inert=opacity<.5;panel.setAttribute('aria-hidden',String(opacity<.5))});
  const selectedStep=Math.max(0,Math.min(2,Math.round(state-4)));
  workflow.dataset.step=String(selectedStep);
@@ -263,7 +263,7 @@ function syncNativeScroll(){
  const top=scrollY;
  if(top===lastScrollY)return;
  restoring=false;
- lastScrollY=top;
+ lastScrollY=top;pickerUntil=0;approachingPicker=false;
  menuTransition=null;
 
  const layout=sceneLayout();
@@ -287,13 +287,14 @@ function writeSceneScroll(top){
  if(Math.abs(scrollY-top)>.5)window.scrollTo({top,behavior:'instant'});
  lastScrollY=scrollY;
 }
-let menuTransition=null;
+let menuTransition=null, pickerUntil=0, approachingPicker=false;
 function schedulePaint(){needsPaint=true;if(!raf)raf=requestAnimationFrame(tick)}
 function tick(now){
  syncNativeScroll();
  const dt=lastFrame?Math.min(40,now-lastFrame):16;lastFrame=now;
  const distance=targetState-frameState;
- const step=motionReduced?distance:Math.sign(distance)*Math.min(Math.abs(distance)*(1-Math.exp(-dt/160)),.022*dt/16);
+ const workflowMotion=frameState>=3.3 && frameState<7;
+ const step=motionReduced?distance:Math.sign(distance)*Math.min(Math.abs(distance)*(1-Math.exp(-dt/(workflowMotion?105:160))), (workflowMotion ? .03 : .022)*dt/16);
  let state=Math.abs(distance)<.001?targetState:frameState+step,navigationScroll=null;
  if(menuTransition){
   const progress=motionReduced?1:Math.max(0,Math.min(1,(now-menuTransition.start)/(menuTransition.duration??650)));
@@ -302,6 +303,13 @@ function tick(now){
   if(menuTransition.scrollTo!==undefined)navigationScroll=interpolate(menuTransition.scrollFrom,menuTransition.scrollTo,ease);
   if(progress===1){state=targetState;menuTransition=null}
  }
+ // Pause only once per forward crossing. Wheel events cannot extend the deadline.
+ if(menuTransition || motionReduced || targetState<0){pickerUntil=0;approachingPicker=false}
+ if(approachingPicker && state>=-.006 && targetState>=0){
+  approachingPicker=false;pickerUntil=now+320;state=0;
+  targetState=Math.min(targetState,.06);
+ }
+ if(now<pickerUntil && frameState===0 && targetState>=0)state=0;
  const sceneChanged=state!==frameState;
  const dx=mouseTargetX-mouseX,dy=mouseTargetY-mouseY;
  const pointerChanged=Math.abs(dx)>.001||Math.abs(dy)>.001;
@@ -325,9 +333,15 @@ function consume(delta){
  if(y>end+innerHeight*.7)return false;
  if(y>end+25){if(delta<0){goTo(sceneEnd());return true}return false}
  if((targetState===firstScene&&frameState===firstScene&&delta<0)||(targetState===sceneEnd()&&frameState===sceneEnd()&&delta>0))return false;
- const next=Math.min(photoReady?7:sceneEnd(),targetState+Math.max(-.14,Math.min(.14,delta/900)));
- // Land on the color picker without swallowing subsequent wheel events.
- goTo(targetState<0&&next>=0?0:next);
+ if(delta<0){pickerUntil=0;approachingPicker=false}
+ const inSteps=targetState>=3.3 && targetState<7;
+ const nearStep=inSteps && Math.abs(targetState-Math.round(targetState))<.09;
+ const travel=inSteps?(nearStep?820:620):900;
+ const limit=inSteps ? .19 : .14;
+ let next=Math.min(photoReady?7:sceneEnd(),targetState+Math.max(-limit,Math.min(limit,delta/travel)));
+ if(!motionReduced && targetState<0 && next>=-0.00001){approachingPicker=true;next=0}
+ if(delta>0 && (approachingPicker || performance.now()<pickerUntil))next=Math.min(next,.06);
+ goTo(next);
  return true;
 }
 function isDialogControl(e){return e.target instanceof Element && Boolean(e.target.closest('#CybotCookiebotDialog,#CookiebotWidget,#preise'))}
