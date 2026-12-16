@@ -569,3 +569,18 @@ footer.site-footer{padding-top:40px}
  .opening-stage .opening-note::before{height:220px;background:linear-gradient(transparent,#070913c9 55%)}
  .opening-stage.is-transitioning > .image-credit{z-index:6;top:auto;right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
 }
+
+
+
+
+
+
+
+/* Keep the full photo available during the pendant zoom on wide screens. */
+@media(min-width:901px) and (min-aspect-ratio:1672/941){
+ .opening-stage.is-transitioning picture .opening-photo{
+  height:max(100svh,56.2799043vw);
+  top:min(0px,calc(50svh - 28.13995215vw));
+  bottom:auto;
+ }
+}

@@ -164,9 +164,10 @@ function paint(state){
    const approach=smooth(0,.52,reveal);
    const zoom=interpolate(1,2.75,approach);
    const x=interpolate(pendantX,centerX,approach);
-   const y=interpolate(pendantY,centerY,approach);
+   const photoTop=openingPhoto.offsetTop;
+   const y=interpolate(pendantY+photoTop,centerY,approach);
    openingPhoto.style.transformOrigin=`${pendantX}px ${pendantY}px`;
-   openingPhoto.style.transform=`translate3d(${x-pendantX}px,${y-pendantY}px,0) scale(${zoom})`;
+   openingPhoto.style.transform=`translate3d(${x-pendantX}px,${y-pendantY-photoTop}px,0) scale(${zoom})`;
    const emerge=smooth(.68,1,reveal);
    centerX=interpolate(x,centerX,emerge);
    centerY=interpolate(y,centerY,emerge)-Math.sin(Math.PI*emerge)*Math.min(24,height*.035);
