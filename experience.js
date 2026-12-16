@@ -402,16 +402,27 @@ if(!motionReduced&&matchMedia('(pointer:fine)').matches){
  document.documentElement.addEventListener('pointerleave',()=>{mouseTargetX=mouseTargetY=0;schedulePaint()});
 }
 // Duplicate visual lettering only; controls retain one accessible label.
-document.querySelectorAll('a:not(.header-brand),button:not(.menu-toggle):not([data-slide-step]),summary:not(.faq-question)').forEach(control=>{
+document.querySelectorAll('a:not(.header-brand),button:not(.menu-toggle):not([data-slide-step]),summary').forEach(control=>{
  const label=control.textContent.trim();if(!label)return;
  if(!control.hasAttribute('aria-label'))control.setAttribute('aria-label',label);
- const wrap=document.createElement('span');wrap.className='roll-label';wrap.setAttribute('aria-hidden','true');
- for(const copy of [false,true]){
-  const row=document.createElement('span');row.className=copy?'roll-row roll-copy':'roll-row roll-original';
-  [...label].forEach((letter,index)=>{const char=document.createElement('span');char.className='roll-char';char.style.setProperty('--delay',`${Math.min(index*.012,.12)}s`);char.textContent=letter===' '?'\u00a0':letter;row.append(char)});
-  wrap.append(row);
+ const content=document.createElement('span');
+ content.setAttribute('aria-hidden','true');
+ const faq=control.classList.contains('faq-question');
+ const words=faq?label.split(/\s+/):[label];
+ let offset=0;
+ for(const word of words){
+  if(offset)content.append(' ');
+  const wrap=faq?document.createElement('span'):content;
+  wrap.className='roll-label';
+  for(const copy of [false,true]){
+   const row=document.createElement('span');row.className=copy?'roll-row roll-copy':'roll-row roll-original';
+   [...word].forEach((letter,index)=>{const char=document.createElement('span');char.className='roll-char';char.style.setProperty('--delay',Math.min((offset+index)*.012,.12)+'s');char.textContent=letter===' '?'\u00a0':letter;row.append(char)});
+   wrap.append(row);
+  }
+  if(faq)content.append(wrap);
+  offset+=word.length+1;
  }
- control.replaceChildren(wrap);control.classList.add('roll-control');
+ control.replaceChildren(content);control.classList.add('roll-control');
 });
 
 const finishes={black:{name:'Schwarz',hex:'#3c3e40',metallic:.75,roughness:.58},rose:{name:'Rosé',hex:'#d3a198',metallic:.78,roughness:.52},silver:{name:'Silber',hex:null},blue:{name:'Stahlblau',hex:'#8fb8ce',metallic:.7,roughness:.55}};
