@@ -159,7 +159,7 @@ function paint(state){
    const width=openingPhoto.clientWidth,height=openingPhoto.clientHeight;
    const imageScale=Math.max(width/1672,height/941);
    const pendantX=(width-1672*imageScale)*.54+895*imageScale;
-   const pendantY=(height-941*imageScale)*.5+731*imageScale;
+   const pendantY=(height-941*imageScale)*(getComputedStyle(openingPhoto).objectPosition.endsWith('100%')?1:.5)+731*imageScale;
    const approach=smooth(0,.52,reveal);
    const zoom=interpolate(1,2.75,approach);
    const x=interpolate(pendantX,centerX,approach);
