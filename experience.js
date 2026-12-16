@@ -265,7 +265,7 @@ function syncNativeScroll(){
  restoring=false;
  lastScrollY=top;
  menuTransition=null;
- openingGestureUntil=0;
+
  const layout=sceneLayout();
  let low=firstScene,high=sceneEnd();
  if(top<=0)high=low;
@@ -287,7 +287,7 @@ function writeSceneScroll(top){
  if(Math.abs(scrollY-top)>.5)window.scrollTo({top,behavior:'instant'});
  lastScrollY=scrollY;
 }
-let menuTransition=null,openingGestureUntil=0;
+let menuTransition=null;
 function schedulePaint(){needsPaint=true;if(!raf)raf=requestAnimationFrame(tick)}
 function tick(now){
  syncNativeScroll();
@@ -321,20 +321,13 @@ function inNativeGallery(){return photoReady&&scrollY>=lifestyleTop()-48}
 function consume(delta){
  if(inNativeGallery())return false;
  const end=controlledScrollEnd(),y=scrollY;
- const now=performance.now();
- if(delta>0&&targetState===0&&(frameState<0||now<openingGestureUntil)){
-  openingGestureUntil=now+220;
-  return true;
- }
  if(photoReady&&y>end+2)return false;
  if(y>end+innerHeight*.7)return false;
  if(y>end+25){if(delta<0){goTo(sceneEnd());return true}return false}
  if((targetState===firstScene&&frameState===firstScene&&delta<0)||(targetState===sceneEnd()&&frameState===sceneEnd()&&delta>0))return false;
  const next=Math.min(photoReady?7:sceneEnd(),targetState+Math.max(-.14,Math.min(.14,delta/900)));
- if(targetState<0&&next>=0){
-  openingGestureUntil=now+220;
-  goTo(0);
- }else goTo(next);
+ // Land on the color picker without swallowing subsequent wheel events.
+ goTo(targetState<0&&next>=0?0:next);
  return true;
 }
 function isDialogControl(e){return e.target instanceof Element && Boolean(e.target.closest('#CybotCookiebotDialog,#CookiebotWidget,#preise'))}
