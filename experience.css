@@ -584,3 +584,9 @@ footer.site-footer{padding-top:40px}
   bottom:auto;
  }
 }
+
+
+/* Keep animated layers inside the viewport without creating a vertical scroll container. */
+html { overflow-x: hidden; overflow-y: auto; }
+body { position: relative; }
+body, .opening-stage { overflow-x: clip; }
